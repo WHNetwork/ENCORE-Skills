@@ -11,6 +11,8 @@ class SkillRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             skill = make_skill(Path(directory))
             a, b = request("Carbon"), request("GPT")
+            a["purpose"] = "Explore and test mechanism A"
+            b["purpose"] = "Explore and test mechanism B"
             first, second = route({"skills": [skill]}, a), route({"skills": [skill]}, b)
             self.assertEqual("READY", first["status"])
             self.assertEqual("READY", second["status"])
@@ -48,8 +50,8 @@ class SkillRoutingTests(unittest.TestCase):
     def test_stage_restriction_and_human_trial_instruction(self):
         with tempfile.TemporaryDirectory() as directory:
             skill = make_skill(Path(directory))
-            skill["applicable_stages"] = ["Investigation"]
-            trial = request(stage="Trial")
+            skill["applicable_stages"] = ["Independent Research"]
+            trial = request(stage="Human Review")
             self.assertEqual("BLOCKED_CONTEXT", route({"skills": [skill]}, trial)["status"])
             trial["human_task_reference"] = "synthetic-human-investigation"
             self.assertEqual("NO_READY_SKILL", route({"skills": [skill]}, trial)["status"])

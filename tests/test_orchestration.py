@@ -1,220 +1,254 @@
-from copy import deepcopy
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from encore.adapters import ManualHandoffAdapter, MockAdapter
-from encore.core import EncoreError, move
+from encore.adapters import MockAdapter
+from encore.core import EncoreError
 from encore.orchestrator import Orchestrator
-from encore.storage import atomic_json, read_json
+from encore.storage import atomic_json
+
+HUMAN = ("HumanTester", "Synthetic human instruction")
 
 
-class WorkflowTests(unittest.TestCase):
+class OrchestrationTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="ENCORE 合成 ")
-        self.root = Path(self.temp.name)
-        self.adapters = {agent: MockAdapter(agent) for agent in ("Carbon", "GPT")}
-        self.app = Orchestrator(self.root / "cases", self.adapters)
-        self.identity = "SYNTHETIC-CASE"
-        self.spec = {"question": "SYNTHETIC: compare two test mechanisms", "goal": "exercise RJF, no real research", "research_mode": "STANDARD"}
-        self.app.create(self.spec, "HumanTester", "Synthetic test authorization", self.identity, mock=True)
+        self.tmp = tempfile.TemporaryDirectory(prefix="encore 合成 ")
+        self.root = Path(self.tmp.name)
+        self.adapters = {a: MockAdapter(a) for a in ("Carbon", "GPT")}
+        self.app = Orchestrator(self.root / "projects", self.adapters)
+        self.identity = "SYNTHETIC-PROJECT"
+        self.app.create({"question": "Synthetic research question", "goal": "Test collaboration"},
+                        *HUMAN, self.identity, mock=True)
 
     def tearDown(self):
-        self.temp.cleanup()
+        self.tmp.cleanup()
 
     def reviewed(self):
-        self.app.investigate(self.identity)
-        self.app.prosecute(self.identity)
-        return self.app.unseal(self.identity)
+        self.app.research(self.identity)
+        self.app.review(self.identity)
+        return self.app.release_reviews(self.identity)
 
-    def ready(self):
+    def ready(self, organizer="GPT"):
         self.reviewed()
-        return self.app.prepare_trial(self.identity, "HumanTester", "Prepare synthetic trial", "Carbon")
+        return self.app.prepare_summary(self.identity, *HUMAN, organizer)
 
-    def test_01_both_platforms_investigate_same_baseline_in_isolation(self):
-        case = self.app.investigate(self.identity)
-        self.assertEqual("INVESTIGATION_COMPLETED", case["state"])
-        self.assertEqual(2, len(case["reports"]))
-        tasks = list(case["tasks"].values())
-        self.assertEqual([r["sha256"] for r in tasks[0]["input_manifest"]], [r["sha256"] for r in tasks[1]["input_manifest"]])
-        self.assertTrue(all(row["kind"] == "baseline" for row in tasks[1]["input_manifest"]))
+    def test_01_both_platforms_start_and_preserve_equal_roles(self):
+        p = self.app.research(self.identity)
+        self.assertEqual("INDEPENDENT_RESEARCH", p["state"])
+        self.assertEqual("COMPLETED", p["batches"][-1]["status"])
+        self.assertEqual({("Carbon", "antigravity"), ("GPT", "codex")},
+                         {(m["agent"], m["platform"]) for m in p["runtime_metadata"]})
 
-    def test_02_only_codex_suspends_no_substitution(self):
+    def test_02_only_codex_pauses(self):
         self.adapters["Carbon"].available = False
-        case = self.app.investigate(self.identity)
-        self.assertEqual("SUSPENDED_PLATFORM_UNAVAILABLE", case["state"])
+        p = self.app.research(self.identity)
+        self.assertEqual("PAUSED", p["state"])
         self.assertEqual([], self.adapters["GPT"].calls)
+        self.assertEqual("INDEPENDENT_RESEARCH", p["pause"]["state"])
 
-    def test_03_only_antigravity_suspends_no_substitution(self):
+    def test_03_only_antigravity_pauses_and_restores_interrupted_stage(self):
         self.adapters["GPT"].available = False
-        case = self.app.investigate(self.identity)
-        self.assertEqual("SUSPENDED_PLATFORM_UNAVAILABLE", case["state"])
-        self.assertEqual([], self.adapters["Carbon"].calls)
+        self.assertEqual("PAUSED", self.app.research(self.identity)["state"])
+        self.adapters["GPT"].available = True
+        self.assertEqual("INDEPENDENT_RESEARCH", self.app.resume(self.identity, *HUMAN)["state"])
+        self.assertEqual(2, len(self.app.research(self.identity)["reports"]))
 
-    def test_04_half_submitted_prosecution_cannot_unseal(self):
-        self.app.investigate(self.identity)
+    def test_04_independent_inputs_are_baseline_even_after_peer_submits(self):
+        p = self.app.research(self.identity)
+        for t in p["tasks"].values():
+            self.assertEqual({"human"}, {r["owner"] for r in t["input_manifest"]})
+            payload = json.loads((self.app.store.directory(self.identity) / t["workspace"] / "task.json").read_text(encoding="utf-8"))
+            self.assertEqual(t["input_manifest"], payload["inputs"])
+
+    def test_05_partial_review_cannot_release_or_leak_indirect_outputs(self):
+        self.app.research(self.identity)
         self.adapters["GPT"].failure = "TIMED_OUT"
-        case = self.app.prosecute(self.identity)
-        self.assertEqual("PROSECUTION_PARTIALLY_SUBMITTED", case["state"])
+        p = self.app.review(self.identity)
+        first = next(r for r in p["reports"] if r["stage"] == "Cross Review")
+        self.assertEqual("PARTIALLY_SUBMITTED", p["batches"][-1]["status"])
         with self.assertRaises(EncoreError):
-            self.app.unseal(self.identity)
-
-    def test_05_two_submissions_are_released_together(self):
-        self.app.investigate(self.identity)
-        sealed = self.app.prosecute(self.identity)
-        self.assertEqual("PROSECUTION_SUBMITTED", sealed["state"])
-        self.assertTrue(all(not r["released"] for r in sealed["reports"] if r["stage"] == "Prosecution"))
-        unsealed = self.app.unseal(self.identity)
-        self.assertEqual("PROSECUTION_UNSEALED", unsealed["state"])
-        self.assertTrue(all(r["released"] for r in unsealed["reports"]))
-
-    def test_06_sealed_content_and_export_are_filtered_and_denial_logged(self):
-        self.app.investigate(self.identity)
-        case = self.app.prosecute(self.identity)
-        carbon = next(r for r in case["reports"] if r["stage"] == "Prosecution" and r["agent"] == "Carbon")
+            self.app.release_reviews(self.identity)
         with self.assertRaises(EncoreError):
-            self.app.material(self.identity, "GPT", carbon["path"])
-        zip_path = self.root / "gpt-view.zip"
-        self.app.export(self.identity, zip_path, "HumanTester", "Export only GPT's synthetic view", "GPT")
-        with ZipFile(zip_path) as archive:
-            self.assertNotIn(carbon["path"], archive.namelist())
-            self.assertNotIn("case.json", archive.namelist())
-        events = self.app.store.events(self.app.store.directory(self.identity))
-        self.assertIn("MATERIAL_ACCESS_DENIED", [e["type"] for e in events])
-        for task in case["tasks"].values():
-            if task["stage"] == "Prosecution":
-                self.assertFalse(any(row["origin_stage"] == "Prosecution" for row in task["input_manifest"]))
-
-    def test_07_supplementary_rounds_wait_for_human_without_fixed_limit(self):
-        self.reviewed()
-        for round_number in range(1, 5):
-            case = self.app.supplement(self.identity, "HumanTester", f"Synthetic round {round_number}")
-            self.assertEqual(round_number, case["supplement_round"])
-            self.assertEqual("WAITING_FOR_HUMAN_DECISION", case["state"])
-            with self.assertRaises(EncoreError):
-                self.app.run(self.identity)
-
-    def test_08_drafter_is_explicit_and_only_named_role_runs(self):
-        self.reviewed()
-        case = self.app.prepare_trial(self.identity, "HumanTester", "Enter pretrial without drafter")
-        self.assertEqual("WAITING_FOR_DRAFTER", case["state"])
-        before = len(self.adapters["GPT"].calls)
-        case = self.app.prepare_trial(self.identity, "HumanTester", "Carbon drafts", "Carbon")
-        self.assertEqual("READY_FOR_TRIAL", case["state"])
-        self.assertEqual(before, len(self.adapters["GPT"].calls))
-        self.assertEqual("Carbon", case["drafter"]["agent"])
-
-    def test_09_direct_joint_skips_independent_prestudy_honestly(self):
-        case = self.app.joint(self.identity, "HumanTester", "Direct joint synthetic study", "DIRECT_JOINT")
-        self.assertEqual("INVESTIGATION_COMPLETED", case["state"])
-        self.assertEqual({"Joint"}, {r["stage"] for r in case["reports"]})
-        self.assertEqual({"JOINT_EXPLORATION"}, {r["origin"] for r in case["reports"]})
-        self.assertEqual("joint-prestudy", case["waivers"][0]["rule"])
-        self.assertEqual(2, len(case["reports"]))
-        gpt = next(t for t in case["tasks"].values() if t["agent"] == "GPT")
-        self.assertTrue(any(row["owner"] == "Carbon" for row in gpt["input_manifest"]))
-
-    def test_10_independent_then_joint_keeps_originals_without_repeating(self):
-        self.app.joint(self.identity, "HumanTester", "Default A mode")
-        case = self.app.joint(self.identity, "HumanTester", "Continue jointly using existing independent work")
-        self.assertEqual(2, sum(r["stage"] == "Investigation" for r in case["reports"]))
-        self.assertEqual(2, sum(r["stage"] == "Joint" for r in case["reports"]))
-
-    def test_11_procedure_waiver_is_in_final_dossier_and_no_fake_unseal(self):
-        self.app.investigate(self.identity)
-        self.app.waive(self.identity, "prosecution", "Synthetic procedure exception", "whole prosecution", "HumanTester", "Waive the whole prosecution for this synthetic case")
-        case = self.app.prepare_trial(self.identity, "HumanTester", "Prepare with disclosed waiver", "GPT")
-        text = (self.app.store.directory(self.identity) / case["dossier"]).read_text(encoding="utf-8")
-        self.assertIn("WR-001", text)
-        self.assertIn("Synthetic procedure exception", text)
-        self.assertFalse(any(e["type"] == "REPORTS_UNSEALED" for e in self.app.store.events(self.app.store.directory(self.identity))))
-
-    def test_12_timeout_does_not_complete_case_or_duplicate_successful_report(self):
-        self.adapters["GPT"].failure = "TIMED_OUT"
-        case = self.app.investigate(self.identity)
-        self.assertEqual("INVESTIGATION_IN_PROGRESS", case["state"])
+            self.app.material(self.identity, "GPT", first["path"])
+        out = self.root / "gpt.zip"
+        self.app.export(self.identity, out, *HUMAN, agent="GPT")
+        with ZipFile(out) as z:
+            self.assertNotIn(first["path"], z.namelist())
+            self.assertNotIn("project.json", z.namelist())
+        with self.assertRaises(EncoreError):
+            self.app.follow_up(self.identity, *HUMAN)
         self.adapters["GPT"].failure = None
-        case = self.app.investigate(self.identity, retry=True)
-        self.assertEqual("INVESTIGATION_COMPLETED", case["state"])
-        self.assertEqual(1, len(self.adapters["Carbon"].calls))
+        p = self.app.review(self.identity, retry=True)
+        last = self.adapters["GPT"].calls[-1]
+        self.assertFalse(any(r["origin_stage"] == "Cross Review" for r in last["input_manifest"]))
+        self.assertEqual("SUBMITTED", p["batches"][-1]["status"])
 
-    def test_13_checkpoint_restores_view_after_interrupted_atomic_update(self):
-        case = self.app.investigate(self.identity)
-        directory = self.app.store.directory(self.identity)
-        (directory / "case.json").write_text('{"state":', encoding="utf-8")
-        with (directory / "logs/events.jsonl").open("ab") as stream:
-            stream.write(b'{"seq":')
-        recovered = self.app.status(self.identity)
-        self.assertEqual(case["state"], recovered["state"])
-        self.assertEqual(case["reports"], recovered["reports"])
-        self.app.prosecute(self.identity)
-        self.assertTrue(list((directory / "logs").glob("interrupted-tail-*.bin")))
+    def test_06_both_review_reports_release_together(self):
+        p = self.reviewed()
+        reviews = [r for r in p["reports"] if r["stage"] == "Cross Review"]
+        self.assertEqual(2, len(reviews))
+        self.assertTrue(all(r["released"] for r in reviews))
+        self.assertEqual(1, len({r["release_reference"] for r in reviews}))
+        for r in reviews:
+            self.app.material(self.identity, "GPT" if r["agent"] == "Carbon" else "Carbon", r["path"])
 
-    def test_14_duplicate_task_submission_does_not_overwrite(self):
-        case = self.app.investigate(self.identity)
-        task = next(iter(case["tasks"].values()))
-        path = self.app.store.directory(self.identity) / task["workspace"] / "result.json"
+    def test_07_follow_up_has_no_fixed_round_limit(self):
+        self.reviewed()
+        for n in range(1, 7):
+            p = self.app.follow_up(self.identity, *HUMAN)
+            self.assertEqual(n, p["rounds"]["follow-up"])
+            self.assertEqual("WAITING_FOR_HUMAN_DECISION", p["state"])
+            self.assertTrue(all(p["reports"][-1]["progress"].values()))
+
+    def test_08_round_waits_for_human_and_respects_selected_agent(self):
+        self.reviewed()
+        p = self.app.follow_up(self.identity, *HUMAN, agents=["GPT", "GPT"])
+        self.assertEqual(1, len(p["batches"][-1]["tasks"]))
         with self.assertRaises(EncoreError):
-            self.app.submit(self.identity, task["task_id"], path, "HumanTester", "Duplicate synthetic submission")
-        self.assertEqual(2, len(self.app.status(self.identity)["reports"]))
+            self.app.run(self.identity)
+        with self.assertRaises(EncoreError):
+            self.app.follow_up(self.identity, None, None)
 
-    def test_15_model_change_keeps_role_mapping_and_metadata(self):
-        self.adapters["Carbon"].model = "same-model-as-gpt"
-        self.adapters["GPT"].model = "same-model-as-gpt"
-        case = self.app.investigate(self.identity)
-        self.assertEqual({("Carbon", "antigravity"), ("GPT", "codex")}, {(r["agent"], r["platform"]) for r in case["runtime_metadata"]})
-        self.assertEqual({"same-model-as-gpt"}, {r["model"] for r in case["runtime_metadata"]})
+    def test_09_independent_then_joint_reuses_research(self):
+        first = self.app.joint(self.identity, *HUMAN)
+        self.assertEqual("Independent Research", first["batches"][-1]["stage"])
+        p = self.app.joint(self.identity, *HUMAN)
+        self.assertEqual("WAITING_FOR_HUMAN_DECISION", p["state"])
+        self.assertEqual(2, sum(r["stage"] == "Independent Research" for r in p["reports"]))
+        self.assertFalse(p["exceptions"])
+        self.assertTrue(any(r["owner"] == "Carbon" for r in self.adapters["GPT"].calls[-1]["input_manifest"]))
 
-    def test_16_no_human_verdict_no_adoption(self):
+    def test_10_direct_joint_records_exception_and_actual_contribution_dependency(self):
+        self.adapters["Carbon"].failure = "FAILED"
+        p = self.app.joint(self.identity, *HUMAN, mode="DIRECT_JOINT")
+        self.assertEqual([], self.adapters["GPT"].calls)
+        self.assertEqual("PE-001", p["exceptions"][0]["id"])
+        self.adapters["Carbon"].failure = None
+        p = self.app.run(self.identity, retry=True)
+        self.assertEqual("WAITING_FOR_HUMAN_DECISION", p["state"])
+        self.assertTrue(all(r["origin"] == "JOINT_EXPLORATION" for r in p["reports"]))
+        self.assertTrue(any(r["owner"] == "Carbon" for r in self.adapters["GPT"].calls[-1]["input_manifest"]))
+
+    def test_11_organizer_required_and_stale_summary_cannot_be_used(self):
+        self.reviewed()
+        p = self.app.prepare_summary(self.identity, *HUMAN)
+        self.assertIsNone(p["organizer"])
+        with self.assertRaises(EncoreError):
+            self.app.human_review(self.identity, *HUMAN)
+        p = self.app.prepare_summary(self.identity, *HUMAN, "Carbon")
+        self.assertTrue(p["summary"])
+        self.app.follow_up(self.identity, *HUMAN)
+        p = self.app.prepare_summary(self.identity, *HUMAN)
+        self.assertIsNone(p["summary"])
+        with self.assertRaises(EncoreError):
+            self.app.human_review(self.identity, *HUMAN)
+
+    def test_12_human_decision_only_after_synthesis(self):
+        with self.assertRaises(EncoreError):
+            self.app.decision(self.identity, "ADOPT_GPT", "test", *HUMAN)
         self.ready()
-        case = self.app.trial(self.identity, "HumanTester", "Start synthetic hearing")
-        self.assertEqual("WAITING_FOR_HUMAN_VERDICT", case["state"])
-        self.assertEqual([], case["verdicts"])
+        p = self.app.human_review(self.identity, *HUMAN)
+        self.assertEqual("HUMAN_REVIEW", p["state"])
+        self.assertEqual([], p["decisions"])
         with self.assertRaises(EncoreError):
-            self.app.verdict(self.identity, "ADOPT_GPT", "synthetic", "GPT", "Agent tried to sign")
-        with self.assertRaises(EncoreError):
-            move(case, "ARCHIVED")
+            self.app.decision(self.identity, "ADOPT_GPT", "test", "GPT", "Agent sign")
+        self.assertEqual("ADOPTED", self.app.decision(self.identity, "ADOPT_GPT", "human test decision", *HUMAN)["state"])
 
-    def test_17_platform_specific_skill_does_not_fabricate_other_availability(self):
-        skill = {"id": "fixture:codex-only", "name": "synthetic-math", "description": "mathematical checks", "intended_capabilities": ["Mathematical Reasoning"], "availability": {"codex": "NOT_INSTALLED"}, "supported_platforms": ["codex"], "local_path": None, "trust_status": "REVIEW_REQUIRED"}
+    def test_13_exception_is_supplied_to_organizer(self):
+        self.app.research(self.identity)
+        self.app.override(self.identity, "cross-review", "Synthetic exception", "project", *HUMAN)
+        p = self.app.prepare_summary(self.identity, *HUMAN, "GPT")
+        t = p["tasks"][p["batches"][-1]["tasks"][0]]
+        payload = json.loads((self.app.store.directory(self.identity) / t["workspace"] / "task.json").read_text(encoding="utf-8"))
+        self.assertEqual("PE-001", payload["project_context"]["exceptions"][0]["id"])
+        self.assertTrue(any(r["kind"] == "procedure-exception" for r in t["input_manifest"]))
+
+    def test_direct_joint_does_not_implicitly_skip_cross_review(self):
+        self.app.joint(self.identity, *HUMAN, mode="DIRECT_JOINT")
+        with self.assertRaises(EncoreError):
+            self.app.prepare_summary(self.identity, *HUMAN, "GPT")
+        self.app.review(self.identity, operator=HUMAN[0], statement=HUMAN[1])
+        self.app.release_reviews(self.identity)
+        self.assertTrue(self.app.prepare_summary(self.identity, *HUMAN, "GPT")["summary"])
+
+    def test_unfinished_human_question_blocks_final_decision(self):
+        self.ready()
+        self.app.human_review(self.identity, *HUMAN)
+        self.adapters["GPT"].failure = "TIMED_OUT"
+        self.app.question(self.identity, "GPT", *HUMAN)
+        with self.assertRaises(EncoreError):
+            self.app.decision(self.identity, "ADOPT_GPT", "test", *HUMAN)
+        self.adapters["GPT"].failure = None
+        self.app.run(self.identity, retry=True)
+        self.assertEqual("ADOPTED", self.app.decision(self.identity, "ADOPT_GPT", "test", *HUMAN)["state"])
+
+    def test_14_completed_tasks_never_repeat_on_retry(self):
+        self.adapters["GPT"].failure = "TIMED_OUT"
+        self.app.research(self.identity)
+        self.adapters["GPT"].failure = None
+        self.app.research(self.identity, retry=True)
+        p = self.app.research(self.identity, retry=True)
+        self.assertEqual(1, len(self.adapters["Carbon"].calls))
+        self.assertEqual(2, len(self.adapters["GPT"].calls))
+        self.assertEqual(2, len(p["reports"]))
+        self.assertEqual(2, p["tasks"]["B0001-GPT"]["attempts"])
+
+    def test_15_changed_model_keeps_identity_and_reports_original_versions(self):
+        self.adapters["Carbon"].model = self.adapters["GPT"].model = "same-model"
+        self.app.research(self.identity)
+        p = self.reviewed()
+        directory = self.app.store.directory(self.identity)
+        originals = {r["path"]: (directory / r["path"]).read_bytes() for r in p["reports"]}
+        self.app.follow_up(self.identity, *HUMAN)
+        for path, content in originals.items():
+            self.assertEqual(content, (directory / path).read_bytes())
+        self.assertEqual({"same-model"}, {m["model"] for m in p["runtime_metadata"]})
+
+    def test_16_automated_without_execute_is_read_only(self):
+        other = "SYNTHETIC-NATIVE"
+        self.app.create({"question": "test", "goal": "test"}, *HUMAN, other)
+        before = (self.app.store.directory(other) / "project.json").read_bytes()
+        for method, args in [(self.app.research, ()), (self.app.review, ()), (self.app.run, ()),
+                             (self.app.follow_up, HUMAN), (self.app.prepare_summary, HUMAN),
+                             (self.app.joint, HUMAN), (self.app.question, ("GPT", *HUMAN))]:
+            p = method(other, *args)
+            self.assertTrue(p["execution_required"])
+        self.assertEqual(before, (self.app.store.directory(other) / "project.json").read_bytes())
+        self.assertFalse(list(self.app.store.directory(other).rglob("task.json")))
+
+    def test_17_platform_specific_skill_registry_keeps_availability_separate(self):
         registry = self.root / "registry.json"
-        atomic_json(registry, {"skills": [skill]})
-        self.identity = "SYNTHETIC-SKILLS"
-        self.app.create({**self.spec, "registries": {"GPT": str(registry), "Carbon": str(registry)}, "capabilities": {a: ["Mathematical Reasoning"] for a in ("GPT", "Carbon")}}, "HumanTester", "Synthetic skills integration", self.identity, mock=True)
-        case = self.app.investigate(self.identity)
-        routes = {t["agent"]: t["skill_route"] for t in case["tasks"].values()}
+        atomic_json(registry, {"skills": [{"id": "fixture:codex-only", "name": "synthetic-math",
+            "description": "mathematical checks", "intended_capabilities": ["Mathematical Reasoning"],
+            "availability": {"codex": "NOT_INSTALLED"}, "supported_platforms": ["codex"], "local_path": None,
+            "trust_status": "REVIEW_REQUIRED"}]})
+        other = "SYNTHETIC-SKILLS"
+        self.app.create({"question": "test", "goal": "test", "registries": {a: str(registry) for a in self.adapters},
+                         "capabilities": {a: ["Mathematical Reasoning"] for a in self.adapters}}, *HUMAN, other, mock=True)
+        p = self.app.research(other)
+        routes = {t["agent"]: t["skill_route"] for t in p["tasks"].values()}
         self.assertEqual("NOT_FOUND", routes["GPT"]["alternatives"][0]["status"])
         self.assertEqual("INCOMPATIBLE", routes["Carbon"]["alternatives"][0]["status"])
+        self.assertTrue(all(not r["errors"] for r in routes.values()))
 
-    def test_18_changed_report_checksum_is_detected_and_logged(self):
-        case = self.app.investigate(self.identity)
-        path = self.app.store.directory(self.identity) / case["reports"][0]["path"]
-        path.write_text("# Changed synthetic report", encoding="utf-8")
-        with self.assertRaises(EncoreError):
-            self.app.status(self.identity)
-        self.assertEqual("INTEGRITY_MISMATCH", self.app.store.events(self.app.store.directory(self.identity))[-1]["type"])
-
-    def test_full_end_to_end_simulation_archives_all_materials(self):
+    def test_18_full_simulation_exports_single_state_and_no_duplicate_evidence_registry(self):
         self.reviewed()
-        self.app.supplement(self.identity, "HumanTester", "Run synthetic supplementary investigation")
-        self.app.joint(self.identity, "HumanTester", "Explore synthetic mechanism jointly")
-        self.app.prepare_trial(self.identity, "HumanTester", "GPT drafts full source dossier", "GPT")
-        self.app.trial(self.identity, "HumanTester", "Review synthetic evidence")
-        self.app.question(self.identity, "Carbon", "HumanTester", "Explain the unresolved synthetic disagreement")
-        self.app.verdict(self.identity, "ADOPT_JOINT", "Synthetic test decision, not a scientific endorsement", "HumanTester", "Human explicitly adopts the synthetic joint option")
-        final = self.app.archive(self.identity, "HumanTester", "Archive this synthetic test")
+        self.app.follow_up(self.identity, *HUMAN)
+        self.app.joint(self.identity, *HUMAN)
+        self.app.prepare_summary(self.identity, *HUMAN, "GPT")
+        self.app.human_review(self.identity, *HUMAN)
+        self.app.question(self.identity, "Carbon", *HUMAN)
+        self.app.decision(self.identity, "ADOPT_JOINT", "Synthetic decision", *HUMAN)
+        final = self.app.archive(self.identity, *HUMAN)
         self.assertEqual("ARCHIVED", final["state"])
-        exported = self.app.export(self.identity, self.root / "archive.zip", "HumanTester", "Export the human-held synthetic archive")
-        with ZipFile(exported["path"]) as archive:
-            self.assertIn("archive-summary.json", archive.namelist())
-            self.assertIn("manifests/checksums.json", archive.namelist())
-        self.assertGreater(len(final["reports"]), 8)
-
-
-if __name__ == "__main__":
-    unittest.main()
+        exported = self.app.export(self.identity, self.root / "archive.zip", *HUMAN)
+        with ZipFile(exported["path"]) as z:
+            names = z.namelist()
+            self.assertIn("project.json", names)
+            self.assertIn("events.jsonl", names)
+            self.assertNotIn("evidence/registry.json", names)
+            self.assertFalse(any("checkpoint" in n or "checksum" in n for n in names))

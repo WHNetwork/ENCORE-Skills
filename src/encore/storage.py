@@ -1,20 +1,12 @@
-"""Immutable checkpoints + append journal + atomic state view, with OS locks."""
+"""One authoritative project.json, an operation log, and a simple OS lock."""
 from contextlib import contextmanager
-from copy import deepcopy
-import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import tempfile
-from uuid import uuid4
 
-from .core import EncoreError, case_id, inside, now
-
-
-def digest(path):
-    with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+from .core import EncoreError, now, project_id
 
 
 def read_json(path):
@@ -26,8 +18,6 @@ def write_new(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as stream:
         stream.write(data if isinstance(data, bytes) else data.encode("utf-8"))
-        stream.flush()
-        os.fsync(stream.fileno())
 
 
 def atomic_json(path, value):
@@ -52,7 +42,7 @@ def redact(text):
             text = text.replace(value, "[REDACTED]")
     text = re.sub(r"(?i)(bearer\s+)[A-Za-z0-9._~+/-]+", r"\1[REDACTED]", text)
     text = re.sub(r"\bsk-[A-Za-z0-9_-]{12,}", "[REDACTED]", text)
-    return re.sub(r'(?i)((?:api[_-]?key|access[_-]?token|authorization|password|secret)[\s\"\x27:=]+)[^\s,;}\"\x27]+', r'\1[REDACTED]', text)
+    return re.sub(r"""(?i)((?:api[_-]?key|access[_-]?token|authorization|password|secret)[\s"'\x3a=]+)[^\s,;}"']+""", r"\1[REDACTED]", text)
 
 
 def scrub(value):
@@ -65,12 +55,12 @@ def scrub(value):
     return value
 
 
-class CaseStore:
+class ProjectStore:
     def __init__(self, root):
         self.root = Path(root).resolve()
 
     def directory(self, identity):
-        return self.root / case_id(identity)
+        return self.root / project_id(identity)
 
     @contextmanager
     def lock(self, identity, create=False):
@@ -78,7 +68,7 @@ class CaseStore:
         if create:
             directory.mkdir(parents=True, exist_ok=False)
         elif not directory.is_dir():
-            raise EncoreError("case does not exist")
+            raise EncoreError("project does not exist")
         with (directory / ".lock").open("a+b") as stream:
             if stream.tell() == 0:
                 stream.write(b"0")
@@ -92,7 +82,7 @@ class CaseStore:
                     import fcntl
                     fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError as exc:
-                raise EncoreError("case is busy; no duplicate operation was started") from exc
+                raise EncoreError("project is busy; no duplicate operation was started") from exc
             try:
                 yield directory
             finally:
@@ -102,68 +92,37 @@ class CaseStore:
                 else:
                     fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
 
+    def load(self, directory):
+        project = read_json(directory / "project.json")
+        if project.get("encore_version") != "0.4.1":
+            raise EncoreError("this runner opens v0.4.1 projects only; existing data is not migrated")
+        return project
+
+    def commit(self, directory, project, event_type, details=None):
+        project["updated_at"] = now()
+        atomic_json(directory / "project.json", project)
+        # This log is for inspection, never a state reconstruction source.
+        event = {"time": now(), "type": event_type, "state": project["state"], "details": scrub(details or {})}
+        log = directory / "events.jsonl"
+        if log.exists() and log.stat().st_size:
+            with log.open("rb") as stream:
+                stream.seek(-1, os.SEEK_END)
+                needs_separator = stream.read(1) != b"\n"
+        else:
+            needs_separator = False
+        with log.open("a", encoding="utf-8", newline="\n") as stream:
+            if needs_separator:
+                stream.write("\n")
+            stream.write(json.dumps(event, ensure_ascii=False) + "\n")
+
     def events(self, directory):
-        path = directory / "logs/events.jsonl"
+        path = directory / "events.jsonl"
         if not path.exists():
             return []
-        result = []
-        for line in path.read_text(encoding="utf-8").splitlines(keepends=True):
-            if not line.endswith("\n"):
-                break  # newline is the journal commit boundary
+        events = []
+        for line in path.read_text(encoding="utf-8").splitlines():
             try:
-                event = json.loads(line)
+                events.append(json.loads(line))
             except json.JSONDecodeError:
-                raise EncoreError("invalid complete event journal line")
-            if not isinstance(event, dict) or event.get("seq") != len(result) + 1:
-                raise EncoreError("event journal sequence is inconsistent")
-            result.append(event)
-        return result
-
-    def load(self, directory):
-        events = self.events(directory)
-        if not events:
-            raise EncoreError("no committed case checkpoint")
-        latest = events[-1]
-        checkpoint = inside(directory, latest["checkpoint"])
-        if digest(checkpoint) != latest["sha256"]:
-            raise EncoreError("committed checkpoint checksum mismatch")
-        case = read_json(checkpoint)
-        # case.json is a disposable view. The journal commit is authoritative.
-        try:
-            view = read_json(directory / "case.json")
-        except (OSError, ValueError):
-            view = None
-        if view != case:
-            atomic_json(directory / "case.json", case)
-        return case
-
-    def commit(self, directory, case, event_type, details=None):
-        events = self.events(directory)
-        seq = len(events) + 1
-        case = deepcopy(case)
-        case.update({"sequence": seq, "updated_at": now()})
-        # A crash can leave an uncommitted checkpoint; keep it and allocate a new name.
-        checkpoint_dir = directory / "checkpoints"
-        checkpoint_dir.mkdir(exist_ok=True)
-        number = max((int(p.stem) for p in checkpoint_dir.glob("*.json") if p.stem.isdigit()), default=0) + 1
-        checkpoint = checkpoint_dir / f"{number:08d}.json"
-        write_new(checkpoint, json.dumps(case, ensure_ascii=False, indent=2) + "\n")
-        event = {"seq": seq, "time": now(), "type": event_type, "state": case["state"],
-                 "checkpoint": checkpoint.relative_to(directory).as_posix(), "sha256": digest(checkpoint),
-                 "details": scrub(details or {})}
-        journal = directory / "logs/events.jsonl"
-        journal.parent.mkdir(exist_ok=True)
-        if journal.exists():
-            raw = journal.read_bytes()
-            if raw and not raw.endswith(b"\n"):
-                # Preserve incomplete bytes before discarding only the crash tail.
-                tail_start = raw.rfind(b"\n") + 1
-                write_new(directory / f"logs/interrupted-tail-{seq}-{uuid4().hex[:8]}.bin", raw[tail_start:])
-                with journal.open("r+b") as stream:
-                    stream.truncate(tail_start)
-        with journal.open("ab") as stream:
-            stream.write((json.dumps(event, ensure_ascii=False) + "\n").encode("utf-8"))
-            stream.flush()
-            os.fsync(stream.fileno())
-        atomic_json(directory / "case.json", case)
-        return case
+                continue  # interrupted log text cannot change project state
+        return events

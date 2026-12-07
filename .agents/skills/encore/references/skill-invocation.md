@@ -5,9 +5,9 @@
 ## 1. 调用前
 
 1. 按 [skill-discovery](skill-discovery.md) 确认真实安装与本会话可见性。
-2. 按 [skill-governance](skill-governance.md) 读取所选 SKILL.md，审查直接依赖、按需引用与拟执行脚本；核实当前平台工具、权限、网络/数据传输授权。只读取本案获准输入。
+2. 按 [skill-governance](skill-governance.md) 读取所选 SKILL.md，审查直接依赖、按需引用与拟执行脚本；核实当前平台工具、权限、网络/数据传输授权。只读取本项目获准输入。
 3. 依 [skill-routing](skill-routing.md) 保存路由报告。需要激活、缺失、不兼容、审查未完成或依赖/权限不满足时如实记录原因；可选择已准备好的替代 Skill，或记录“未调用外部 Skill”后使用自身能力。
-4. 在真实平台加载：Codex CLI/IDE 使用 `$实际名称` 或明确请求；Antigravity App/CLI 使用 `/实际名称` 或明确请求，独立 IDE 先看实际菜单。渐进读取资源，平台差异见 [platform-compatibility](platform-compatibility.md)。不把一个界面的语法当作所有界面的 API。裁决后执行须有实际裁决与后续任务授权；DEFERRED 暂缓未恢复时不继续实质研究。
+4. 在真实平台加载：Codex CLI/IDE 使用 `$实际名称` 或明确请求；Antigravity App/CLI 使用 `/实际名称` 或明确请求，独立 IDE 先看实际菜单。渐进读取资源，平台差异见 [platform-compatibility](platform-compatibility.md)。不把一个界面的语法当作所有界面的 API。决定后执行须有实际决定与后续任务授权；PAUSED 暂缓未恢复时不继续实质研究。
 
 ## 2. 结果状态
 
@@ -18,14 +18,14 @@
 | NEEDS_ACTIVATION | false | 已发现但本平台尚未确认加载/启用 |
 | NOT_FOUND | false | 所需 Skill 不存在或只有外部候选 |
 | INCOMPATIBLE | false | 当前平台不支持所需工具或机制 |
-| CONFLICT | false | 与 RJF/授权冲突，停止相关操作并留具体冲突 |
+| CONFLICT | false | 与协作规则或授权冲突，停止相关操作并留具体冲突 |
 | SKIPPED | false | 有理由决定不调用，含自身能力替代 |
 
 v0.2 记录的 invoked/not-found/failed/skipped/conflict 原件保留；其 invoked 不自动证明成功或科研有效。新记录采用本表，不回写历史。
 
 ## 3. 完整记录
 
-使用 [skill-invocation-record](../templates/skill-invocation-record.md)，每次尝试独立编号 `SK-CB-001` / `SK-GP-001`，包括时间（含时区）、案件、阶段、目的、输入、来源、真实加载方式、输出/路径、success、失败原因、后续 Evidence 状态；可获取版本、模型、运行标识追加登记。双方使用同一方法时仍各自留记录和目的，不能共同复用一次执行冒充两次独立调用。
+使用 [skill-invocation-record](../templates/skill-invocation-record.md)，每次尝试独立编号 `SK-CB-001` / `SK-GP-001`，包括时间（含时区）、项目、阶段、目的、输入、来源、真实加载方式、输出/路径、success、失败原因、后续 Evidence 状态；可获取版本、模型、运行标识追加登记。双方使用同一方法时仍各自留记录和目的，不能共同复用一次执行冒充两次独立调用。
 
 模板中的 JSON 字段可交给脚本新建一份机器记录：
 
@@ -44,4 +44,4 @@ python -X utf8 .agents/skills/encore/scripts/skill_invocations.py validate --ind
 
 ## 5. 隔离与移交
 
-调用输入、路由报告、日志、缓存、图表、共享 Skill 的临时产物都留本方获准目录。检察同轮双方正式提交冻结并统一解封前，不把另一方检察内容或间接产物交给 Skill。解封后按许可逐项移交；共享索引只记无实质内容的提交元数据。文书/脚本不提供文件系统权限隔离。
+调用输入、路由报告、日志、缓存、图表、共享 Skill 的临时产物都留本方获准目录。交叉审查同轮双方正式提交冻结并统一释放前，不把另一方交叉审查内容或间接产物交给 Skill。释放后按许可逐项移交；共享索引只记无实质内容的提交元数据。文书/脚本不提供文件系统权限隔离。

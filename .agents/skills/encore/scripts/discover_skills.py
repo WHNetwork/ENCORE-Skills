@@ -94,7 +94,7 @@ def discover(config, base, cwd=None):
                     diagnostics.append({"source": source["id"], "path": str(path), "status": "INVALID_OR_UNREADABLE", "reason": str(exc)})
         except (OSError, ValueError) as exc:
             diagnostics.append({"source": source.get("id"), "status": "SCAN_FAILED", "reason": str(exc)})
-    return {"encore_version": "0.4.0", "discovered_at": now(), "skills": records, "diagnostics": diagnostics}
+    return {"encore_version": "0.4.1", "discovered_at": now(), "skills": records, "diagnostics": diagnostics}
 
 
 def main():

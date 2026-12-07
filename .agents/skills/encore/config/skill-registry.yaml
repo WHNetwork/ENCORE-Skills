@@ -1,5 +1,5 @@
 {
-  "encore_version": "0.4.0",
+  "encore_version": "0.4.1",
   "note": "External metadata inventory only, not an installation list. Generate a separate local registry from discover_skills.py. Category/stage tags are ENCORE analysis, not upstream guarantees.",
   "skills": [
     {
@@ -62,11 +62,11 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Experimental Design",
@@ -151,9 +151,9 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Idea Generation",
@@ -200,11 +200,11 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review"
       ],
       "intended_capabilities": [
         "Idea Optimization",
@@ -250,11 +250,11 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review"
       ],
       "intended_capabilities": [
         "Citation Analysis",
@@ -300,9 +300,9 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Research Survey",
@@ -348,12 +348,12 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Literature Review",
@@ -400,11 +400,11 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Prosecution",
-        "Pre-Trial",
-        "Trial",
-        "Investigation",
-        "Supplementary Investigation"
+        "Cross Review",
+        "Research Synthesis",
+        "Human Review",
+        "Independent Research",
+        "Follow-up Research"
       ],
       "intended_capabilities": [
         "Paper Review"
@@ -449,9 +449,9 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Pre-Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Paper Reading",
@@ -497,10 +497,10 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing",
@@ -587,9 +587,9 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Reproducibility"
@@ -634,9 +634,9 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Post-Verdict"
+        "Follow-up Research",
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing",
@@ -682,11 +682,11 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Python Development",
@@ -775,8 +775,8 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Pre-Trial",
-        "Post-Verdict"
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Paper Review",
@@ -822,11 +822,11 @@
         "computer science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Figure Generation"
@@ -871,12 +871,12 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Literature Review",
@@ -920,11 +920,11 @@
         "Nature/CNS literature"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review"
       ],
       "intended_capabilities": [
         "Citation Analysis",
@@ -967,8 +967,8 @@
         "data availability"
       ],
       "applicable_stages": [
-        "Pre-Trial",
-        "Post-Verdict"
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Research Reporting"
@@ -1012,12 +1012,12 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Paper Reading"
@@ -1059,10 +1059,10 @@
         "experimental research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Research Reporting",
@@ -1105,11 +1105,11 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Figure Generation"
@@ -1153,8 +1153,8 @@
         "presentation reconstruction"
       ],
       "applicable_stages": [
-        "Pre-Trial",
-        "Post-Verdict"
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Research Reporting"
@@ -1196,9 +1196,9 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Literature Review",
@@ -1241,11 +1241,11 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review"
       ],
       "intended_capabilities": [
         "Paper Reading"
@@ -1287,7 +1287,7 @@
         "patent drafting"
       ],
       "applicable_stages": [
-        "Post-Verdict"
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing"
@@ -1329,12 +1329,12 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Paper Reading"
@@ -1376,10 +1376,10 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Trial"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Human Review"
       ],
       "intended_capabilities": [
         "Paper Reading",
@@ -1424,8 +1424,8 @@
         "general research"
       ],
       "applicable_stages": [
-        "Pre-Trial",
-        "Post-Verdict"
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Research Reporting"
@@ -1469,8 +1469,8 @@
         "manuscript formatting"
       ],
       "applicable_stages": [
-        "Pre-Trial",
-        "Post-Verdict"
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing",
@@ -1513,10 +1513,10 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing"
@@ -1560,9 +1560,9 @@
         "research proposals"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing",
@@ -1607,11 +1607,11 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review"
       ],
       "intended_capabilities": [
         "Paper Reading"
@@ -1655,11 +1655,11 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review"
       ],
       "intended_capabilities": [
         "Citation Analysis"
@@ -1701,9 +1701,9 @@
         "general research"
       ],
       "applicable_stages": [
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Post-Verdict"
+        "Follow-up Research",
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing"
@@ -1747,11 +1747,11 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review"
       ],
       "intended_capabilities": [
         "Paper Review"
@@ -1796,11 +1796,11 @@
         "mining engineering"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing",
@@ -1883,11 +1883,11 @@
         "social science"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Idea Generation",
@@ -1931,12 +1931,12 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Prosecution",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Cross Review",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Human Review",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Statistical Analysis"
@@ -1980,10 +1980,10 @@
         "general research"
       ],
       "applicable_stages": [
-        "Investigation",
-        "Supplementary Investigation",
-        "Pre-Trial",
-        "Post-Verdict"
+        "Independent Research",
+        "Follow-up Research",
+        "Research Synthesis",
+        "Post-Decision"
       ],
       "intended_capabilities": [
         "Scientific Writing"

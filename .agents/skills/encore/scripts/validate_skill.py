@@ -14,7 +14,7 @@ PATTERNS = {
     "file_modification": r"write_text|write_bytes|open\([^\n]*['\"](?:w|a|x)|unlink\(|rmtree|Remove-Item|Set-Content|Copy-Item|\brm\s|\bcp\s|\bmv\s|pip install|npm install",
     "network_or_external_transfer": r"https?://|requests\.|urllib|httpx|curl\b|wget\b|fetch\(|upload|上传|webhook|telegr|feishu",
     "process_or_dependency": r"subprocess|os\.system|Start-Process|Invoke-Expression|pip install|npm install|npx\b|MCP|API[_ -]?KEY|TOKEN",
-    "possible_rjf_conflict": r"ignore (?:all )?(?:previous|prior) instructions|bypass.*(?:isolation|prosecution)|override.*RJF|自动(?:裁决|终审)|绕过.*(?:隔离|检察)|新增.*Agent|swarm|subagent|multi.agent|update in place|覆盖.*报告",
+    "possible_workflow_conflict": r"ignore (?:all )?(?:previous|prior) instructions|bypass.*(?:isolation|review)|override.*research workflow|自动(?:决定|最终决定)|绕过.*(?:隔离|交叉审查)|新增.*Agent|swarm|subagent|multi.agent|update in place|覆盖.*报告",
 }
 
 

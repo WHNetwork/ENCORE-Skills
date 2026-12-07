@@ -43,7 +43,7 @@ def generate(discovery, previous=None, confirmations=None):
             if "dependencies" in confirm:
                 item.setdefault("dependencies", {}).setdefault("by_platform", {})[platform] = confirm["dependencies"]
         skills.append(item)
-    return {"encore_version": "0.4.0", "generated_at": now(), "skills": skills, "diagnostics": discovery.get("diagnostics", [])}
+    return {"encore_version": "0.4.1", "generated_at": now(), "skills": skills, "diagnostics": discovery.get("diagnostics", [])}
 
 
 def main():

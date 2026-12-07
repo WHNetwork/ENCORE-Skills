@@ -11,7 +11,7 @@ python -X utf8 .agents/skills/encore/scripts/discover_skills.py --output discove
 python -X utf8 .agents/skills/encore/scripts/generate_registry.py --discovery discovery.local.json --output registry.local.json
 ```
 
-`--root <目录> --platform codex|antigravity --scope project|user|external|custom` 可追加只读目录。外部 checkout 必须用 `external`。不扫描整个磁盘或完整案件目录；根目录由操作者提供，不让外部 Skill 指定禁读材料。插件缓存、管理员路径、远程环境、CODEX_HOME 定制路径需要从当前平台清单确认后显式加入配置；缓存存在不证明插件已启用。
+`--root <目录> --platform codex|antigravity --scope project|user|external|custom` 可追加只读目录。外部 checkout 必须用 `external`。不扫描整个磁盘或完整项目目录；根目录由操作者提供，不让外部 Skill 指定禁读材料。插件缓存、管理员路径、远程环境、CODEX_HOME 定制路径需要从当前平台清单确认后显式加入配置；缓存存在不证明插件已启用。
 
 结果逐项提取 name、description、SKILL.md 绝对路径、source/scope、supported_platforms、逐平台 availability、references/scripts/templates 存在性及依赖声明。不同来源的同名 Skill 保留不同 ID；链接目录按实际目标扫描并停止循环。遇到缺目录记 `NOT_FOUND`；损坏/不支持的元数据记诊断，不猜名称或可用性。扫描读取 SKILL.md 以提取必要依赖说明，配套脚本只检查存在，不导入或执行。
 

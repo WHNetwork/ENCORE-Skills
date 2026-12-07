@@ -12,13 +12,13 @@ PACKAGE = Path(__file__).resolve().parents[1]
 PLATFORMS = {"codex", "antigravity"}
 ROLES = {"GPT": "codex", "Carbon": "antigravity"}
 STAGES = {
-    "Investigation": {"INVESTIGATION_IN_PROGRESS"},
-    "Prosecution": {"PROSECUTION_IN_PROGRESS", "PROSECUTION_PARTIALLY_SUBMITTED", "PROSECUTION_SUBMITTED"},
-    "Supplementary Investigation": {"SUPPLEMENTARY_INVESTIGATION"},
-    "Pre-Trial": {"PRE_TRIAL", "WAITING_FOR_DRAFTER", "READY_FOR_TRIAL"},
-    "Trial": {"TRIAL_IN_PROGRESS", "WAITING_FOR_HUMAN_VERDICT"},
-    "Post-Verdict": {"ADOPTED", "REJECTED"},
-    "Joint": {"JOINT_EXPLORATION"},
+    "Independent Research": {"INDEPENDENT_RESEARCH"},
+    "Cross Review": {"CROSS_REVIEW"},
+    "Follow-up Research": {"FOLLOW_UP_RESEARCH"},
+    "Research Synthesis": {"RESEARCH_SYNTHESIS"},
+    "Human Review": {"HUMAN_REVIEW"},
+    "Post-Decision": {"ADOPTED", "REJECTED"},
+    "Joint Exploration": {"JOINT_EXPLORATION"},
 }
 TRUST = {"TRUSTED", "REVIEW_REQUIRED", "INCOMPATIBLE", "BLOCKED"}
 
@@ -108,20 +108,20 @@ def context_errors(request):
     """Check supplied handoff metadata; this is not an OS access control."""
     if not isinstance(request, dict):
         return ["request must be an object"]
-    required = ("case_id", "task", "problem", "purpose", "expected_output", "agent",
-                "platform", "stage", "case_state", "authorization_reference")
+    required = ("project_id", "task", "problem", "purpose", "expected_output", "agent",
+                "platform", "stage", "project_state", "authorization_reference")
     errors = [f"missing {key}" for key in required if not request.get(key)]
     agent, platform, stage = (request.get(k) for k in ("agent", "platform", "stage"))
     if ROLES.get(agent) != platform or platform not in PLATFORMS:
         errors.append("role/platform mismatch: GPT=codex, Carbon=antigravity")
     if request.get("platforms_available") is not True:
         errors.append("both platforms must be available; otherwise suspend research")
-    if stage not in STAGES or request.get("case_state") not in STAGES.get(stage, set()):
-        errors.append("stage/state mismatch or suspended case")
-    if stage == "Trial" and not request.get("human_task_reference"):
-        errors.append("Trial requires a human-designated technical task")
-    if stage == "Post-Verdict" and (not request.get("human_verdict_reference") or not request.get("human_task_reference")):
-        errors.append("Post-Verdict requires the human verdict and authorized follow-up")
+    if stage not in STAGES or request.get("project_state") not in STAGES.get(stage, set()):
+        errors.append("stage/state mismatch or paused project")
+    if stage == "Human Review" and not request.get("human_task_reference"):
+        errors.append("Human Review requires a human-designated technical task")
+    if stage == "Post-Decision" and (not request.get("human_decision_reference") or not request.get("human_task_reference")):
+        errors.append("Post-Decision requires the human decision and authorized follow-up")
     authorized = request.get("authorized_inputs", [])
     if not isinstance(authorized, list) or not all(isinstance(p, str) for p in authorized):
         return errors + ["authorized_inputs must be a list of file paths"]
@@ -141,15 +141,15 @@ def context_errors(request):
             errors.append(f"input lacks provenance: {path}")
         if owner not in {agent, "human", "public"}:
             release = material.get("release", {})
-            waiver = material.get("waiver", {})
-            if not isinstance(release, dict) or not isinstance(waiver, dict):
-                errors.append(f"invalid release/waiver metadata: {path}")
+            procedure_exception = material.get("procedure_exception", {})
+            if not isinstance(release, dict) or not isinstance(procedure_exception, dict):
+                errors.append(f"invalid release/procedure_exception metadata: {path}")
                 continue
-            waiver_fields = {"rule", "reason", "scope", "authorized_by", "authorized_at", "independence_impact", "reliability_impact", "reference"}
-            waived = waiver_fields <= waiver.keys() and all(waiver.get(k) for k in waiver_fields)
+            procedure_exception_fields = {"rule", "reason", "scope", "authorized_by", "authorized_at", "independence_impact", "reliability_impact", "reference"}
+            excepted = procedure_exception_fields <= procedure_exception.keys() and all(procedure_exception.get(k) for k in procedure_exception_fields)
             if not material.get("origin_stage"):
                 errors.append(f"opponent/joint material requires origin_stage: {path}")
-            if (kind == "prosecution" or material.get("origin_stage") == "Prosecution") and not waived:
+            if (kind == "review" or material.get("origin_stage") == "Cross Review") and not excepted:
                 submissions = release.get("submissions", [])
                 origin_round = material.get("round")
                 valid = (origin_round and release.get("reference") and release.get("round") == origin_round
@@ -158,11 +158,11 @@ def context_errors(request):
                          and {s.get("agent") for s in submissions} == {"Carbon", "GPT"}
                          and all(s.get("frozen") is True and s.get("submitted_at") and s.get("round") == origin_round for s in submissions))
                 if not valid:
-                    errors.append(f"opponent prosecution content remains sealed: {path}")
-            elif not release.get("reference") and not waived:
-                errors.append(f"opponent/joint material has no release or recorded waiver: {path}")
-    if stage == "Prosecution" and not request.get("round"):
-        errors.append("Prosecution requires the current round")
+                    errors.append(f"opponent review content remains sealed: {path}")
+            elif not release.get("reference") and not excepted:
+                errors.append(f"opponent/joint material has no release or recorded procedure_exception: {path}")
+    if stage == "Cross Review" and not request.get("round"):
+        errors.append("Cross Review requires the current round")
     for field in ("capabilities", "research_domains"):
         value = request.get(field, [])
         if not isinstance(value, list) or not all(isinstance(item, str) for item in value):

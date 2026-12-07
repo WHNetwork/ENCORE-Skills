@@ -10,7 +10,7 @@ from skill_support import ROLES, STAGES, emit, load_json
 
 STATES = {"SUCCEEDED_UNVERIFIED", "FAILED", "NOT_FOUND", "NEEDS_ACTIVATION", "INCOMPATIBLE", "CONFLICT", "SKIPPED"}
 VERIFICATION = {"PENDING", "SUPPORTED", "CONTRADICTED", "UNRESOLVED", "NOT_APPLICABLE"}
-REQUIRED = {"id", "skill_name", "agent", "platform", "invoked_at", "case_id", "stage", "purpose", "inputs", "outputs", "status", "success", "verification_status", "source", "invocation_method", "authorization_reference"}
+REQUIRED = {"id", "skill_name", "agent", "platform", "invoked_at", "project_id", "stage", "purpose", "inputs", "outputs", "status", "success", "verification_status", "source", "invocation_method", "authorization_reference"}
 
 
 def validate_record(record):
@@ -23,7 +23,7 @@ def validate_record(record):
     if ROLES.get(record.get("agent")) != record.get("platform"):
         errors.append("role/platform mismatch")
     if record.get("stage") not in STAGES:
-        errors.append("invalid RJF stage")
+        errors.append("invalid research workflow stage")
     if record.get("status") not in STATES:
         errors.append("invalid invocation status")
     if type(record.get("success")) is not bool:

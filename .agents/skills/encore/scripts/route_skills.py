@@ -37,7 +37,7 @@ def route(registry, request):
     errors = context_errors(request)
     if not isinstance(request, dict):
         return {"status": "BLOCKED_CONTEXT", "errors": errors, "selected_skill": None, "executed": False}
-    base = {key: request.get(key) for key in ("case_id", "task", "agent", "platform", "stage", "problem", "purpose", "expected_output")}
+    base = {key: request.get(key) for key in ("project_id", "task", "agent", "platform", "stage", "problem", "purpose", "expected_output")}
     base.update({"selected_skill": None, "alternatives": [], "excluded": [], "errors": errors,
                  "executed": False, "fallback": "未调用外部 Skill；如使用 Agent 自身能力，另行记录实际操作。"})
     if errors:
@@ -49,7 +49,7 @@ def route(registry, request):
     for skill in registry.get("skills", []):
         stages = skill.get("applicable_stages", [])
         if stages and request["stage"] not in stages:
-            base["excluded"].append({"id": skill["id"], "reason": "outside applicable RJF stages"})
+            base["excluded"].append({"id": skill["id"], "reason": "outside applicable research workflow stages"})
             continue
         matches = requested & set(skill.get("intended_capabilities", []))
         text = " ".join([skill["name"], skill["description"]]).lower()

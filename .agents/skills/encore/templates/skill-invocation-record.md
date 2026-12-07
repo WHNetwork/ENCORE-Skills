@@ -5,9 +5,9 @@
 | 字段 | 值 |
 |---|---|
 | 文档类型 | skill-invocation-record |
-| 模板版本 | 0.4 |
-| ENCORE 版本 | 0.4.0 |
-| 记录 ID/案件编号 | SK-CB-001 或 SK-GP-001 / 实际案件 |
+| 模板版本 | 0.4.1 |
+| ENCORE 版本 | 0.4.1 |
+| 记录 ID/项目编号 | SK-CB-001 或 SK-GP-001 / 实际项目 |
 | Agent/平台 | Carbon=Antigravity；GPT=Codex |
 | 时间/阶段/轮次 | ISO 8601 含时区 / 当前阶段 / 实际轮次 |
 | 文档版本/前版 | v1 / 无或旧记录路径 |
@@ -26,7 +26,7 @@
 
 ## 冲突（无则写无）
 
-| 外部文件/章节与动作 | RJF/阶段规则或授权冲突 | 已停止/调整操作 | 替代方案/处理依据 |
+| 外部文件/章节与动作 | 科研协作/阶段规则或授权冲突 | 已停止/调整操作 | 替代方案/处理依据 |
 |---|---|---|---|
 
 ## 配套 JSON 记录示例（按真实情况填写）
@@ -38,8 +38,8 @@
   "agent": "GPT",
   "platform": "codex",
   "invoked_at": "2026-12-07T12:00:00+08:00",
-  "case_id": "实际案件编号",
-  "stage": "Investigation",
+  "project_id": "实际项目编号",
+  "stage": "Independent Research",
   "purpose": "实际目的",
   "inputs": ["实际输入内容或获准路径/版本"],
   "outputs": ["实际输出内容或路径"],
@@ -53,4 +53,4 @@
 }
 ```
 
-示例不证明发生过调用。失败状态须 success=false 并写实际 failure_reason。Evidence 已审后另增记录版本，附 `evidence_review`：reviewer、reviewed_at、method、evidence_ids、reference、scope；不能仅因调用成功标为已验证。未解封前日志及所有产物留本方目录。
+示例不证明发生过调用。失败状态须 success=false 并写实际 failure_reason。Evidence 已审后另增记录版本，附 `evidence_review`：reviewer、reviewed_at、method、evidence_ids、reference、scope；不能仅因调用成功标为已验证。未释放前日志及所有产物留本方目录。

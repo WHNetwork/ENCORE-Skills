@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.1 — 2026-12-07
+
+- 产品改为通用双 Agent 科研协作；中性 project CLI、12 个主要状态及八类研究模板，双方平等创新和验证。
+- 保留独立研究、双向审查隔离与同时释放、无限人类指示补充轮、A/B 联合、指定整理方、人类决定、程序例外与证据分级。
+- project.json 成为唯一状态，events.jsonl 只审计；保留原子 JSON、OS 锁、不可覆盖的报告版本和未完成任务显式重试。移除文件哈希、检查点重建和重复证据注册表。
+- 移除 HYBRID 与人工执行交接，只有 AUTOMATED / MOCK；无 --execute 时不启动真实任务。
+- 沿用原生适配器，Antigravity 改为单次 JSON SUCCESS envelope；保留 Codex 非交互结构化输出与超时。
+- 直接复用 v0.3 专业 Skill 工具，统一 project/stage 契约；保留 43 项外部候选及逐平台可用性。
+- 本机探测 Antigravity 1.5.25、Codex 0.159.2；无真实 AI 请求。合成验证结果见 ENCORE_v0.4.1_Development_Report.md。
+
+以下为历史记录，描述当时版本，不作为当前接口规范。
+
 ## 0.4.0 — 2026-12-07
 
 - 新增 src/encore 和本地 encore.py CLI，实际检测原生 Codex/Antigravity 能力，提供 AUTOMATED、HYBRID 与明确合成的 Mock 模式；Orchestrator 不承担研究身份或终审。

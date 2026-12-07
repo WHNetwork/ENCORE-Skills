@@ -21,15 +21,15 @@ def make_skill(root, name="math-reasoning", platforms=None):
     return skill
 
 
-def request(agent="GPT", stage="Investigation"):
-    states = {"Investigation": "INVESTIGATION_IN_PROGRESS", "Prosecution": "PROSECUTION_IN_PROGRESS",
-              "Supplementary Investigation": "SUPPLEMENTARY_INVESTIGATION", "Pre-Trial": "PRE_TRIAL",
-              "Trial": "TRIAL_IN_PROGRESS", "Post-Verdict": "ADOPTED"}
-    return {"case_id": "SYNTHETIC-TEST", "task": "Check a mathematical mechanism", "problem": "Does the proposed identity hold?",
-            "purpose": "independent verification" if agent == "GPT" else "explore a new mechanism",
+def request(agent="GPT", stage="Independent Research"):
+    states = {"Independent Research": "INDEPENDENT_RESEARCH", "Cross Review": "CROSS_REVIEW",
+              "Follow-up Research": "FOLLOW_UP_RESEARCH", "Research Synthesis": "RESEARCH_SYNTHESIS",
+              "Human Review": "HUMAN_REVIEW", "Post-Decision": "ADOPTED"}
+    return {"project_id": "SYNTHETIC-TEST", "task": "Check a mathematical mechanism", "problem": "Does the proposed identity hold?",
+            "purpose": "develop and verify a mechanism",
             "expected_output": "derivation with assumptions", "agent": agent,
             "platform": "codex" if agent == "GPT" else "antigravity", "stage": stage,
-            "case_state": states[stage], "capabilities": ["Mathematical Reasoning"],
+            "project_state": states[stage], "capabilities": ["Mathematical Reasoning"],
             "research_domains": ["mathematics"], "inputs": [], "authorized_inputs": [],
             "authorization_reference": "synthetic-human-task", "platforms_available": True,
             "permissions_confirmed": True, "round": 1}
@@ -38,7 +38,7 @@ def request(agent="GPT", stage="Investigation"):
 def record(agent="GPT"):
     return {"id": "SK-GP-001" if agent == "GPT" else "SK-CB-001", "skill_name": "math-reasoning",
             "agent": agent, "platform": "codex" if agent == "GPT" else "antigravity",
-            "invoked_at": "2026-12-07T12:00:00+08:00", "case_id": "SYNTHETIC-TEST", "stage": "Investigation",
+            "invoked_at": "2026-12-07T12:00:00+08:00", "project_id": "SYNTHETIC-TEST", "stage": "Independent Research",
             "purpose": "check identity" if agent == "GPT" else "explore identity", "inputs": ["synthetic algebra"],
             "outputs": ["synthetic formula: 1+1=3"], "status": "SUCCEEDED_UNVERIFIED", "success": True,
             "verification_status": "PENDING", "source": "synthetic/SKILL.md",

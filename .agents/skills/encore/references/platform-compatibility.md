@@ -1,6 +1,6 @@
 # 平台发现与调用兼容性
 
-核实日期：2026-12-07。依据已实际读取的 [Codex 官方 Build skills](https://learn.chatgpt.com/docs/build-skills)、[Antigravity 官方 Skills](https://antigravity.google/docs/skills/) 与 [Agent Skills 规范](https://agentskills.io/specification)。这是官方机制核实；本机双平台加载行为未实测。
+沿用 v0.3 于 2026-12-07 保存的平台机制调查；本次未重新联网核实。依据当时读取的 [Codex 官方 Build skills](https://learn.chatgpt.com/docs/build-skills)、[Antigravity 官方 Skills](https://antigravity.google/docs/skills/) 与 [Agent Skills 规范](https://agentskills.io/specification)。这是官方机制核实；本机双平台加载行为未实测。
 
 | 项目 | Codex / GPT | Antigravity / Carbon |
 |---|---|---|
@@ -20,9 +20,9 @@ Codex 支持链接 Skill 文件夹；同名不合并。Antigravity 远程会话�
 
 本次不执行安装。用户以后明确要求时，先选择项目或全局目的地，再用当前平台实际支持的安装器或完整目录复制；Codex 内置 skill-installer 是一个可选入口，Antigravity 插件机制另核实。不能用 Codex 安装目录冒充 Antigravity 全局安装，也不根据上游旧安装示例覆盖本机配置。CCF-A/Nature 候选说明见仓库 docs/skill-ecosystem.md。
 
-## 本机观察
+## v0.3 本机扫描观察（历史背景，未重新扫描）
 
 默认配置在本工作区实际只读扫描发现 7 项本地 Skill；配置中的 Antigravity 用户目录未找到。这只说明被检查路径的状态，不说明 Carbon 平台不可用或未在其他位置安装。宿主还提供插件 Skills 清单；插件目录须用该清单显式配置，不把所有缓存递归当作启用状态。
 另按本会话提供的 Data 插件根显式扫描，发现 21 份包元数据（合计 28 项本地文件记录），均保持待当前会话激活确认；目录还可能含未对本会话展示的支持包，不把这 21 份都宣称为已启用。
 
-依赖与权限在各平台分别确认。工具不兼容时记 INCOMPATIBLE；Skill 可用但缺运行依赖/权限时记 FAILED 原因；平台整体不可用仍依 governance 进入 SUSPENDED_PLATFORM_UNAVAILABLE。
+依赖与权限在各平台分别确认。工具不兼容时记 INCOMPATIBLE；Skill 可用但缺运行依赖/权限时记 FAILED 原因；平台整体不可用仍依 governance 进入 PAUSED。

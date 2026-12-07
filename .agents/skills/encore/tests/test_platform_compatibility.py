@@ -25,13 +25,13 @@ class PlatformCompatibilityTests(unittest.TestCase):
         task["agent"] = "Carbon"
         self.assertIn("role/platform mismatch", " ".join(route({"skills": []}, task)["errors"]))
 
-    def test_post_verdict_needs_authorized_followup_and_no_human_deferral(self):
-        task = request(stage="Post-Verdict")
-        task["human_verdict_reference"] = "synthetic-verdict"
+    def test_post_decision_needs_authorized_followup_and_no_human_deferral(self):
+        task = request(stage="Post-Decision")
+        task["human_decision_reference"] = "synthetic-decision"
         self.assertEqual("BLOCKED_CONTEXT", route({"skills": []}, task)["status"])
         task["human_task_reference"] = "synthetic-human-followup"
         self.assertEqual([], route({"skills": []}, task)["errors"])
-        task["case_state"] = "DEFERRED"
+        task["project_state"] = "DEFERRED"
         self.assertEqual("BLOCKED_CONTEXT", route({"skills": []}, task)["status"])
 
 

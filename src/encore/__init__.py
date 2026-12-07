@@ -1,2 +1,2 @@
-"""ENCORE: deterministic RJF orchestration, not a third research Agent."""
-__version__ = "0.4.0"
+"""ENCORE: two independent research Agents with human direction."""
+__version__ = "0.4.1"
