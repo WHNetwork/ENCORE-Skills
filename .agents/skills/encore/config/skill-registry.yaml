@@ -1,0 +1,2011 @@
+{
+  "encore_version": "0.4.0",
+  "note": "External metadata inventory only, not an installation list. Generate a separate local registry from discover_skills.py. Category/stage tags are ENCORE analysis, not upstream guarantees.",
+  "skills": [
+    {
+      "id": "ccfa:ccf-common/SKILL.md",
+      "name": "ccf-common",
+      "description": "Required shared preflight for every CCFA skill after ccf-humanization: apply routing, scope, prerequisites, evidence rules, handoffs, and artifact contracts. Also maintain and audit these shared rules. Research deliverables remain with their specialist owners.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-common/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [],
+      "intended_capabilities": [],
+      "category": "support",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-experiment-designer/SKILL.md",
+      "name": "ccf-experiment-designer",
+      "description": "Design and interpret CCF experiments: datasets, baselines, metrics, ablations, run requirements, observed feedback, and result-table contents. Use for 设计实验, 消融, benchmark planning, 实验结果分析, and research evidence design. Research engineer owns code implementation, reproduction, and training diagnostics; orchestrator coordinates campaigns.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-experiment-designer/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Experimental Design",
+        "Ablation Study",
+        "Benchmark Evaluation"
+      ],
+      "category": "experimental",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-humanization/SKILL.md",
+      "name": "ccf-humanization",
+      "description": "Required first preflight before every CCFA skill, including research, review, retrieval, experiments, visuals, and maintenance. Keep reasoning and communication direct, remove empty defensive framing, and preserve evidence and uncertainty. Also use for 去防御性 and 论文人性化. Apply prose edits only within the authorized task; specialist skills retain ownership.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-humanization/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [],
+      "intended_capabilities": [],
+      "category": "support",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-idea-optimizer/SKILL.md",
+      "name": "ccf-idea-optimizer",
+      "description": "Develop and optimize rough CCF research ideas into problems, insights, mechanisms, and evidence plans. Use for 优化idea, 具象化idea, 找方向, 方向探索, and rescue routes when development is the requested deliverable. Judging whether an idea is worthwhile, novel, or coherent belongs to ccf-idea-reviewer even without scores; manuscript edits belong to ccf-paper-writer.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-idea-optimizer/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Idea Generation",
+        "Idea Optimization",
+        "Hypothesis Generation"
+      ],
+      "category": "creative",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-idea-reviewer/SKILL.md",
+      "name": "ccf-idea-reviewer",
+      "description": "Assess research ideas for value, novelty, insight, and mechanism. Use for 思路审核, 靠谱吗, 值得做吗, 创新够不够, idea review, scoring, and ranking; no numeric-score request is needed. Default to concept-only review without experiment assessment, including ideas extracted from manuscripts. Developing an idea belongs to ccf-idea-optimizer; evaluating manuscript evidence or writing belongs to ccf-paper-reviewer.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-idea-reviewer/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial"
+      ],
+      "intended_capabilities": [
+        "Idea Optimization",
+        "Paper Review"
+      ],
+      "category": "creative",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-integrity-auditor/SKILL.md",
+      "name": "ccf-integrity-auditor",
+      "description": "Audit existing CCF claims, numbers, terminology, and citations against supplied or verified evidence. Use for 引用核验, claim审计, 数字一致性, and BibTeX/context checks. Full scientific review belongs to ccf-paper-reviewer; new literature discovery belongs to ccf-literature-searcher.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-integrity-auditor/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial"
+      ],
+      "intended_capabilities": [
+        "Citation Analysis",
+        "Paper Review"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": false,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-literature-monitor/SKILL.md",
+      "name": "ccf-literature-monitor",
+      "description": "Scan recent arXiv/OpenReview papers, venue feeds, labs, and competitors for overlap. Use for 竞品监控, 新论文追踪, 论文跟踪, and recurring novelty watch. Give dated evidence and changes since the prior scan. Broad related-work retrieval belongs to ccf-literature-searcher.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-literature-monitor/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Research Survey",
+        "Literature Review"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-literature-searcher/SKILL.md",
+      "name": "ccf-literature-searcher",
+      "description": "Find and verify external literature, prior art, datasets, benchmarks, and citation candidates. Use for 文献检索, 相关工作, benchmark搜索, and research opportunity maps. Recurring recent-paper watch belongs to ccf-literature-monitor; existing-citation audits, manuscript assessment, and result schemas have separate owners.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-literature-searcher/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Literature Review",
+        "Research Survey",
+        "Citation Analysis"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-paper-reviewer/SKILL.md",
+      "name": "ccf-paper-reviewer",
+      "description": "Review manuscript claims, evidence, and writing without rewriting. Use for 文章审核, 审稿, 稿件有什么硬伤, 结论站得住吗, 投稿成熟度, writing review, and version comparison. Return a structured scientific or writing review; scores need not be explicitly requested. Concept-only judgment belongs to ccf-idea-reviewer even with a full PDF; requested prose edits belong to ccf-paper-writer.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-paper-reviewer/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Prosecution",
+        "Pre-Trial",
+        "Trial",
+        "Investigation",
+        "Supplementary Investigation"
+      ],
+      "intended_capabilities": [
+        "Paper Review"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-paper-to-exemplar/SKILL.md",
+      "name": "ccf-paper-to-exemplar",
+      "description": "Distill supplied papers or selected passages into reusable writing exemplar cards, register requested project/personal libraries, and save explicitly selected default exemplars. Use for PDF to writing exemplar, 提炼写作范例, 建立个人范例库, and 设置默认范例. Ordinary drafting and one-time reference learning stay with ccf-paper-writer; figure reconstruction and scientific review have separate owners.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-paper-to-exemplar/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Paper Reading",
+        "Scientific Writing"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": false,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-paper-writer/SKILL.md",
+      "name": "ccf-paper-writer",
+      "description": "Draft, revise, polish, compress, or presentation-adapt CCF manuscript prose. Use for 写作, 润色论文, research documents to complete papers, 完整初稿, 实验留空, 改写, 压缩论文, abstracts, sections, and slides. Draft content before fitting pages; preserve evidence and format. Assessment without rewriting belongs to ccf-paper-reviewer; rebuttal belongs to ccf-rebuttal-writer.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-paper-writer/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing",
+        "Research Reporting"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-pipeline-orchestrator/SKILL.md",
+      "name": "ccf-pipeline-orchestrator",
+      "description": "Plan or coordinate CCF research stages, goals, gates, artifacts, and ccfa.yaml state. Use for 任务拆解, 流程规划, project status, end-to-end coordination, and explicitly requested autonomous research, autoresearch, or 自主科研迭代. Coordinate hypotheses, engineering, experiments, and feedback within the task budget; research engineer owns code and training.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-pipeline-orchestrator/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [],
+      "intended_capabilities": [],
+      "category": "support",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-project-scaffolder/SKILL.md",
+      "name": "ccf-project-scaffolder",
+      "description": "Initialize CCF project folders, LaTeX templates, artifact directories, and ccfa.yaml. Use for 项目初始化, 目录搭建, and paper template setup. Preserve existing files. Research codebase selection and training environments belong to ccf-research-engineer; workflow planning belongs to ccf-pipeline-orchestrator.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-project-scaffolder/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Reproducibility"
+      ],
+      "category": "engineering",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": false,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-rebuttal-writer/SKILL.md",
+      "name": "ccf-rebuttal-writer",
+      "description": "Write CCF rebuttals, author responses, revision ledgers, response letters, and resubmission plans. Use for 审稿意见回复, rebuttal, revision ledger, and 重投迁移. Ground promises in feasible changes and actual evidence. Ordinary manuscript writing has a separate owner.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-rebuttal-writer/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing",
+        "Research Reporting"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": true,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-research-engineer/SKILL.md",
+      "name": "ccf-research-engineer",
+      "description": "Implement and debug research code, select suitable codebases, reproduce baselines, map mechanisms into model architecture, and optimize training from measurements. Use for 科研编码, 论文复现, codebase选型, 模型实现, 训练调试, 显存/吞吐优化, and research dependency conflicts. Experiment protocols belong to designer; campaign coordination belongs to orchestrator.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-research-engineer/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Python Development",
+        "Algorithm Design",
+        "Debugging",
+        "Reproducibility"
+      ],
+      "category": "engineering",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-skill-forger/SKILL.md",
+      "name": "ccf-skill-forger",
+      "description": "Maintain and audit Codex/CCFA skills, triggers, references, scripts, docs/SVG diagrams, installation dependencies, and release validation. Use for skill维护, GPT model adaptation, and family routing cleanup. Do not perform research writing or review.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-skill-forger/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "skill maintenance"
+      ],
+      "applicable_stages": [],
+      "intended_capabilities": [],
+      "category": "support",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-submission-checker/SKILL.md",
+      "name": "ccf-submission-checker",
+      "description": "Check CCF venue rules and submission packages: template, pages, anonymity, PDF build, metadata, and reproducibility. Use for 投稿检查, 会议格式, page limits, and artifact readiness. Verify current official rules for the exact venue/year/track. Manuscript polishing belongs to ccf-paper-writer.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-submission-checker/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Paper Review",
+        "Reproducibility"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "ccfa:ccf-visual-composer/SKILL.md",
+      "name": "ccf-visual-composer",
+      "description": "Render data analyses with Python and create or redraw scientific method, architecture and flow diagrams through a three-stage GPT Image workflow. Use for 数据分析图, quantitative and ablation plots, 绘图美化, 流程图, 架构图, 重绘, 排版 and existing-figure edits. Preserve selected templates, values and topology. Experiment protocols and manuscript prose have separate owners.",
+      "source": {
+        "id": "ccfa",
+        "scope": "external",
+        "url": "https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-visual-composer/SKILL.md",
+        "observed_tree": "1789695887b62e2a04226e26ff5e127ec6212625",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "computer science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Figure Generation"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "ccf-humanization",
+          "ccf-common"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-academic-search/SKILL.md",
+      "name": "nature-academic-search",
+      "description": "Search literature across sources, verify or manage citations, and build MeSH strategies or citation-impact audits. Use for 文献检索、引文核对、参考文献管理、严格他引 and evidence-backed citer profiles; not for translating a paper or drafting manuscript prose.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-academic-search/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Literature Review",
+        "Citation Analysis",
+        "Research Survey"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-citation/SKILL.md",
+      "name": "nature-citation",
+      "description": "Find and verify Nature/CNS-family literature supporting manuscript claims, with claim-to-source mapping and reference-manager export. Use for Nature系列引用、CNS支撑文献、分段补引用 when this journal scope is requested; use broader literature search for unrestricted sources.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-citation/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "Nature/CNS literature"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial"
+      ],
+      "intended_capabilities": [
+        "Citation Analysis",
+        "Literature Review"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-data/SKILL.md",
+      "name": "nature-data",
+      "description": "Draft or audit manuscript Data/Code Availability statements, dataset access routes, repository plans, and FAIR metadata. Use for 数据可用性声明、数据共享、数据仓库选择 and dataset citations; not general data cleaning or statistical analysis.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-data/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "data availability"
+      ],
+      "applicable_stages": [
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Research Reporting"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-downloader/SKILL.md",
+      "name": "nature-downloader",
+      "description": "Use when a user needs lawful academic full text, CNKI institutional access, English OA retrieval, publisher API access, institutional browser fallback, or supporting information downloads.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-downloader/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Paper Reading"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-experiment-log/SKILL.md",
+      "name": "nature-experiment-log",
+      "description": "标准化实验日志记录——直接上传或读取本地图片、语音和文字，产出带 YAML frontmatter 的 Markdown；可选集成飞书 CLI 与 Obsidian。",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-experiment-log/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "experimental research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Research Reporting",
+        "Reproducibility"
+      ],
+      "category": "experimental",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": true,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-figure/SKILL.md",
+      "name": "nature-figure",
+      "description": "Create, revise, audit, and export manuscript scientific figures in Python or R. Use for 论文配图、科研绘图、多面板图 and submission-ready plots, or explicitly requested AI-generated graphical abstracts and mechanism schematics. Not for interactive dashboards, data cleaning, or statistics-only analysis.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-figure/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Figure Generation"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-image2ppt/SKILL.md",
+      "name": "nature-image2ppt",
+      "description": "Reconstruct slide images, screenshots, scanned PDFs, or image-only PPTX files as object-level editable PowerPoint. Use for 图片转可编辑PPT、截图还原PPT and diagram reconstruction; not authoring a new deck from research notes.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-image2ppt/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "presentation reconstruction"
+      ],
+      "applicable_stages": [
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Research Reporting"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-literature-pipeline/SKILL.md",
+      "name": "nature-literature-pipeline",
+      "description": "Complete automated literature discovery pipeline: multi-source search → six-dimension scoring → fine reading → formatted delivery → archival. Combines a configurable engine with daily cron-driven application layer. Works with Feishu, Telegram, or any messaging platform. author: Jiahao8595 hermes: tags: [research, literature, pipeline, cron, automation, discovery] related_skills: [nature-academic-search, nature-citation, arxiv, zotero]",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-literature-pipeline/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Literature Review",
+        "Research Survey"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": true,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-paper-card/SKILL.md",
+      "name": "nature-paper-card",
+      "description": "Build a structured deep-reading Paper Card for one scientific paper, analysing methods, experiment-to-claim evidence, limitations, and research ideas. Use for 论文精读卡、方法拆解、证据链分析; not full-paper bilingual translation or formal peer review.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-paper-card/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial"
+      ],
+      "intended_capabilities": [
+        "Paper Reading"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-paper-to-patent/SKILL.md",
+      "name": "nature-paper-to-patent",
+      "description": "Turn research papers or inventor materials into evidence-grounded Chinese invention patent drafts and technical disclosures. Use for 技术交底书、专利撰写、现有技术对比 and Chinese DOCX patent packages; not general manuscript writing.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-paper-to-patent/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "patent drafting"
+      ],
+      "applicable_stages": [
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-paper-trans/SKILL.md",
+      "name": "nature-paper-trans",
+      "description": "将英文论文 PDF 的指定页面或全文逐页翻译为简体中文图片型 PDF，尽量保留原文的版式、分栏、图表和公式；最终仅交付中文 PDF。用于论文阅读翻译，不用于可编辑 Word 重建或逐字审校。",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-paper-trans/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Paper Reading"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-paper-xray/SKILL.md",
+      "name": "nature-paper-xray",
+      "description": "Read one supplied paper closely enough to reconstruct how its authors actually got there, rather than restating what the abstract claims. Use for 精读论文, 讲透这篇论文, 把这篇读懂, 作者为什么这么设计, 这个公式怎么推出来的, paper x-ray, and deep single-paper comprehension before building on, reviewing, presenting, or citing that paper. Recovers the real starting point and the bet the authors placed, separates load-bearing design from decoration, grounds each key formula in a worked micro-example with concrete numbers, and checks how far the evidence actually reaches, including where the authors are confident and where the paper does not report something. Delivers a structured Markdown long-read by default. Not a summary, not a translation, not a peer review.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-paper-xray/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Trial"
+      ],
+      "intended_capabilities": [
+        "Paper Reading",
+        "Mathematical Reasoning"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-paper2ppt/SKILL.md",
+      "name": "nature-paper2ppt",
+      "description": "Create or improve a Chinese academic PPTX from a scientific paper or research reading notes, with source figures and speaker notes. Use for 论文做PPT、文献汇报、组会PPT and paper-based conference or defense presentations.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-paper2ppt/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Research Reporting"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-paper2word/SKILL.md",
+      "name": "nature-paper2word",
+      "description": "Compile an academic Markdown manuscript into a journal- or school-compliant Word (.docx): declared typography, native OMML equations, three-line tables, cross-references, per-section page numbers, CSL bibliographies (GB/T 7714, APA, Nature, IEEE), and pre/post-export quality gates. 把学术论文的 Markdown 稿件导出为符合期刊或学位论文规范的 Word：摘要、公式编号、三线表、题注、交叉引用、目录域、参考文献。Use when the user wants a submission-ready .docx — 论文转 Word、学位论文排版、期刊投稿排版、prepare submission docx — or a readable copy of a manuscript. Not for PDF, HTML or LaTeX output, and not for slide decks or grant forms. Also use for reference-paper reformatting and format requirements supplied as PDF, Word, images or pasted text, with automatic image-text recognition. 参考论文样式提取、按参考文档重排版、期刊排版要求、图片与扫描件识别。",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-paper2word/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "manuscript formatting"
+      ],
+      "applicable_stages": [
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing",
+        "Research Reporting"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-polishing/SKILL.md",
+      "name": "nature-polishing",
+      "description": "Polish, translate, or tighten existing academic prose while preserving facts, terminology, and evidence boundaries. Use for 论文润色、学术翻译、正文精简, or manuscript LaTeX layout fixes. Use nature-writing when the main task is drafting new sections or rebuilding the manuscript argument.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-polishing/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-proposal-writer/SKILL.md",
+      "name": "researchwrite",
+      "description": "Compose, revise, or audit research proposals, opening reports, and research plans from supporting evidence. Use for 研究计划、开题报告、科研项目申请书. Invoked as researchwrite for compatibility; use nature-writing for general manuscript sections.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-proposal-writer/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "research proposals"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing",
+        "Research Reporting"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": true,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": [
+        "folder nature-proposal-writer declares invocation name researchwrite; verify host selector and naming validation"
+      ]
+    },
+    {
+      "id": "nature:skills/nature-reader/SKILL.md",
+      "name": "nature-reader",
+      "description": "Create source-grounded Chinese-English paper readers with aligned text, figures, tables, and equations. Use for 全文翻译、中英文对照、论文精读 or source-linked questions about a paper; respect a requested excerpt or question without generating a full reader.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-reader/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial"
+      ],
+      "intended_capabilities": [
+        "Paper Reading"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-ref-verifier/SKILL.md",
+      "name": "nature-ref-verifier",
+      "description": "对学术文献逐条执行多源交叉验证，逐字段对比作者、标题、年份、卷期、页码， 标记卷年/DOI年冲突、作者顺序异常、页码偏差等问题，输出结构化验证报告。 可批量处理整篇论文/开题报告的参考文献列表，也可单条校验，支持与 Zotero 同步修正。",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-ref-verifier/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial"
+      ],
+      "intended_capabilities": [
+        "Citation Analysis"
+      ],
+      "category": "literature",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-response/SKILL.md",
+      "name": "nature-response",
+      "description": "Draft, audit, or revise responses to peer review, revision cover letters, and marked-manuscript or LaTeX revision packages. Use for 审稿意见回复、逐点回复、返修信、 rebuttals and edits to existing response drafts. Initial-submission materials belong to nature-writing; simulated peer review belongs to nature-reviewer.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-response/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": true,
+      "has_templates": true,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-reviewer/SKILL.md",
+      "name": "nature-reviewer",
+      "description": "Provide evidence-grounded mock peer review of scientific manuscripts or excerpts, covering significance, validity, and major/minor concerns. Use for 模拟审稿、投稿前自审、审稿人视角评估; not author rebuttal drafting.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-reviewer/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial"
+      ],
+      "intended_capabilities": [
+        "Paper Review"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-rockmech/SKILL.md",
+      "name": "nature-rockmech",
+      "description": "NOT for Nature-portfolio targets. This is an overlay for English-language rock-mechanics and mining-engineering journals (IJRMMS, RMRE, TUST, IJMST, JRMGE); the `nature-` prefix is this repository's namespace, not the journal. Diagnose, restructure, or tighten manuscripts whose evidence is laboratory testing (uniaxial / triaxial / true-triaxial, cyclic, unloading, static-dynamic coupled, flawed or hole-containing specimens, acoustic emission and energy evolution, rock-backfill composites), numerical simulation (FLAC3D, PFC3D, DEM, phase field, MPM), or a mix of the two. Also covers borehole pressure relief and rockburst / coal-bump topics. Use for 岩石力学论文润色、采矿工程投稿、 中文稿投英文刊的改写、试验类或数值类稿件诊断. For Nature-family targets use nature-polishing instead: the stance conflicts.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-rockmech/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "rock mechanics",
+        "mining engineering"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing",
+        "Paper Review"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-shared/SKILL.md",
+      "name": "nature-shared",
+      "description": "Internal shared-reference support package for installed Nature Skills, including nature-writing, nature-polishing, nature-response, nature-reader, and nature-paper2ppt. Do not invoke it as a standalone user workflow. Load only the specific core or journal-format file requested by another Nature skill.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-shared/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [],
+      "intended_capabilities": [],
+      "category": "support",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": false,
+      "has_scripts": true,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-social-science/SKILL.md",
+      "name": "nature-social-science",
+      "description": "社会科学及相邻学科学术写作与选题论证工作台，覆盖选题构思、文献梳理、论证组织、学术表达四大要素。Use for 找论文题目/研究问题、把兴趣或宽泛主题变成可讨论的研究方向、文献综述与领域版图、区分\"研究少\"与真正未决的知识问题、设计证据路线与主张边界、新颖性审计与\"审稿人2\"式攻击、博士/论文可行性评估、导师沟通话术、或检查论文中的过度断言与概念混用。也适用于开题报告、研究计划书、学位论文的选题阶段与论证自检。",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-social-science/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "social science"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Idea Generation",
+        "Literature Review",
+        "Theoretical Modeling"
+      ],
+      "category": "creative",
+      "dependencies": {
+        "declarations": [],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-statistics/SKILL.md",
+      "name": "nature-statistics",
+      "description": "Audit or improve manuscript statistical reporting, including experimental units, replication, uncertainty, tests, and figure statistics. Use for 统计审查、统计方法小节、图注统计 and reviewer concerns; compute new analyses only when requested with data.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-statistics/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Prosecution",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Statistical Analysis"
+      ],
+      "category": "experimental",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": false,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    },
+    {
+      "id": "nature:skills/nature-writing/SKILL.md",
+      "name": "nature-writing",
+      "description": "Draft or restructure scientific manuscript arguments, sections, and initial-submission materials from author-provided evidence. Use for 论文写作、章节起草、论证重构、正文压缩、首次投稿材料. Use nature-polishing for language-only edits to existing prose and nature-response for post-decision correspondence.",
+      "source": {
+        "id": "nature",
+        "scope": "external",
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-writing/SKILL.md",
+        "observed_tree": "497aced63d4e31d4f433c63ba28fd5d217e3378e",
+        "inspected_on": "2026-12-07"
+      },
+      "local_path": null,
+      "supported_platforms": [
+        "codex",
+        "antigravity"
+      ],
+      "research_domains": [
+        "general research"
+      ],
+      "applicable_stages": [
+        "Investigation",
+        "Supplementary Investigation",
+        "Pre-Trial",
+        "Post-Verdict"
+      ],
+      "intended_capabilities": [
+        "Scientific Writing"
+      ],
+      "category": "communication",
+      "dependencies": {
+        "declarations": [
+          "nature-shared (inspect manifest.yaml for exact files)"
+        ],
+        "status": "UNKNOWN",
+        "note": "Instructions inspected; complete runtime/dependency review required before activation."
+      },
+      "availability": {
+        "codex": "NOT_INSTALLED",
+        "antigravity": "NOT_INSTALLED"
+      },
+      "trust_status": "REVIEW_REQUIRED",
+      "has_references": true,
+      "has_scripts": false,
+      "has_templates": true,
+      "compatibility_note": "Agent Skills instructions are candidates for both hosts; host tools, sibling resources and actual activation are untested.",
+      "discovery_notes": []
+    }
+  ]
+}

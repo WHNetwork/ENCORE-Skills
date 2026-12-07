@@ -1,0 +1,79 @@
+{
+  "format_note": "JSON is used as a YAML subset so these tools need only the Python standard library. Relative paths are based on this config file, project discovery uses the actual launch cwd.",
+  "project_ancestors": true,
+  "sources": [
+    {
+      "id": "codex-user",
+      "scope": "user",
+      "path": "~/.agents/skills",
+      "platforms": [
+        "codex"
+      ]
+    },
+    {
+      "id": "codex-legacy-local",
+      "scope": "legacy",
+      "path": "~/.codex/skills",
+      "platforms": [
+        "codex"
+      ],
+      "note": "Observed in this host session; filesystem presence alone does not prove visibility. CODEX_HOME overrides can be added explicitly."
+    },
+    {
+      "id": "antigravity-global",
+      "scope": "user",
+      "path": "~/.gemini/config/skills",
+      "platforms": [
+        "antigravity"
+      ],
+      "surfaces": [
+        "app",
+        "cli",
+        "ide"
+      ]
+    },
+    {
+      "id": "antigravity-cli-legacy",
+      "scope": "user",
+      "path": "~/.gemini/antigravity-cli/skills",
+      "platforms": [
+        "antigravity"
+      ],
+      "surfaces": [
+        "cli"
+      ]
+    },
+    {
+      "id": "antigravity-gemini-cli",
+      "scope": "user",
+      "path": "~/.gemini/skills",
+      "platforms": [
+        "antigravity"
+      ],
+      "surfaces": [
+        "cli"
+      ]
+    },
+    {
+      "id": "antigravity-ide-legacy",
+      "scope": "user",
+      "path": "~/.gemini/antigravity/skills",
+      "platforms": [
+        "antigravity"
+      ],
+      "surfaces": [
+        "ide"
+      ]
+    }
+  ],
+  "external_candidates": [
+    {
+      "url": "https://github.com/mikubaka88/CCFA-Skills",
+      "installed": false
+    },
+    {
+      "url": "https://github.com/Yuan1z0825/nature-skills",
+      "installed": false
+    }
+  ]
+}

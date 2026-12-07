@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local scratch
+*.log
+.tmp/
+tmp/
+
+# ENCORE case working directories created during local trials of the skill.
+# Real research cases normally live in the user's research project, not here.
+encore-cases/

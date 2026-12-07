@@ -1,0 +1,65 @@
+{
+  "categories": [
+    {
+      "id": "literature",
+      "name": "Literature & Knowledge",
+      "capabilities": [
+        "Literature Review",
+        "Paper Reading",
+        "Citation Analysis",
+        "Research Survey"
+      ]
+    },
+    {
+      "id": "creative",
+      "name": "Creative Research",
+      "capabilities": [
+        "Idea Generation",
+        "Idea Optimization",
+        "Hypothesis Generation",
+        "Cross-disciplinary Exploration"
+      ]
+    },
+    {
+      "id": "mathematical",
+      "name": "Mathematical & Theoretical",
+      "capabilities": [
+        "Mathematical Reasoning",
+        "Mathematical Proof",
+        "Complexity Analysis",
+        "Theoretical Modeling"
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "Algorithm & Engineering",
+      "capabilities": [
+        "Algorithm Design",
+        "Python Development",
+        "Code Review",
+        "Debugging",
+        "Reproducibility"
+      ]
+    },
+    {
+      "id": "experimental",
+      "name": "Experimental Research",
+      "capabilities": [
+        "Experimental Design",
+        "Statistical Analysis",
+        "Ablation Study",
+        "Benchmark Evaluation"
+      ]
+    },
+    {
+      "id": "communication",
+      "name": "Scientific Communication",
+      "capabilities": [
+        "Scientific Writing",
+        "Paper Review",
+        "Figure Generation",
+        "Research Reporting"
+      ]
+    }
+  ]
+}
